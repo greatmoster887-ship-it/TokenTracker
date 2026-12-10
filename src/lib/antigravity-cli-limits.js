@@ -48,7 +48,7 @@ async function fetchAntigravityLimits({
     if (help?.status !== 0 || !/^Usage:\s+agy(?:\.exe)? usage\b/m.test(`${help.stdout}\n${help.stderr}`)) {
       return snapshot ?? UNAVAILABLE;
     }
-    const result = await runCommand(commandRunner, binary, ["usage", "--json"], { ...options, timeout: 12_000 });
+    const result = await runCommand(commandRunner, binary, ["usage", "--json"], { ...options, timeout: 14_000 });
     const windows = result?.status === 0 ? parseUsageReport(result.stdout) : null;
     if (windows) return { configured: true, error: null, source: "official-cli", ...windows };
   } catch {

@@ -4751,7 +4751,7 @@ async function fetchUsageLimitsUncached({
       : withAbortableProviderTimeout(
           (signal) => fetchAntigravityLimits({ home, trackerDir, env, platform, commandRunner, signal, forceRefresh }),
           "Antigravity",
-          providerTimeoutMs,
+          Math.max(providerTimeoutMs, 20_000),
         ).catch(() => ({ configured: false, limits_status: "unavailable" })),
     hiddenSet.has("copilot") ? hiddenSentinel : withProviderTimeout(fetchCopilotLimits({ home, env, fetchImpl: providerFetch, platform, securityRunner }), "GitHub Copilot", providerTimeoutMs)
       .catch((reason) => ({ configured: true, error: reason?.message || "Unknown error" })),
